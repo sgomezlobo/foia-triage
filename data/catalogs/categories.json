@@ -1,0 +1,11 @@
+{
+  "version": "cat-2026.12.1",
+  "note": "Exemption-risk categories drawn from common Florida public-records practice (Chapter 119, F.S.). They are PROMPTS FOR HUMAN REVIEW, not legal determinations. A records professional or attorney must review this list before any real use.",
+  "categories": [
+    {"id": "INVESTIGATION", "name": "Active investigation", "description": "Language suggesting an open, ongoing or pending criminal or internal investigation, warrants, informants or witness statements."},
+    {"id": "PERSONNEL", "name": "Personnel matter", "description": "Language about an individual employee's discipline, complaints, terminations, performance reviews or background checks."},
+    {"id": "MINOR", "name": "Minor / juvenile", "description": "Language suggesting records about children or juveniles, including students and foster placements."},
+    {"id": "MEDICAL", "name": "Medical information", "description": "Language suggesting individual patient, treatment, diagnosis or mental-health information."},
+    {"id": "SECURITY", "name": "Security infrastructure", "description": "Language about security systems, building layouts, network design, access controls or vulnerability assessments."}
+  ]
+}

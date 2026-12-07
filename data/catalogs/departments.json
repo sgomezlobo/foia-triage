@@ -1,0 +1,14 @@
+{
+  "version": "dept-2026.12.1",
+  "note": "Synthetic department catalog for a mid-size public records office. Not a real agency.",
+  "departments": [
+    {"id": "POLICE", "name": "Police Records", "description": "Incident, arrest, crash, dispatch and 911 records; law enforcement policies."},
+    {"id": "HR", "name": "Human Resources", "description": "Personnel, hiring, job postings, salary, discipline and employee policy records."},
+    {"id": "FINANCE", "name": "Finance and Procurement", "description": "Budgets, invoices, purchase orders, contracts, bids, expenditures and audits."},
+    {"id": "IT_SECURITY", "name": "IT and Information Security", "description": "Networks, systems, software, access logs, email systems and cybersecurity."},
+    {"id": "PUBLIC_WORKS", "name": "Public Works and Facilities", "description": "Roads, water, sewer, stormwater, streetlights, city buildings and maintenance."},
+    {"id": "HEALTH_SERVICES", "name": "Health and Social Services", "description": "Clinics, inspections, EMS, mental health, child welfare and social programs."},
+    {"id": "EXEC_COMMS", "name": "Executive Office and Communications", "description": "Mayor, council, press releases, agendas, minutes and public statements."},
+    {"id": "PLANNING", "name": "Planning and Permits", "description": "Zoning, permits, code enforcement, land use, site plans and inspections of buildings."}
+  ]
+}
