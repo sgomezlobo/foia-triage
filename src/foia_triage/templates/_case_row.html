@@ -1,0 +1,8 @@
+<tr class="att-{{ c.attention }}">
+  <td><a class="mono" href="/cases/{{ c.request_id }}">{{ c.request_id }}</a></td>
+  <td><span class="badge s-{{ c.status|replace(' ','-')|lower }}">{{ c.status }}</span></td>
+  <td>{{ c.snippet }}{% if c.snippet|length >= 110 %}…{% endif %}</td>
+  <td class="num">{{ '%.0f'|format(c.elapsed_hours) }} h
+    {% if c.attention == 'attention' %}<span class="badge warn">attention</span>{% elif c.attention == 'overdue' %}<span class="badge bad">overdue</span>{% endif %}
+    {% if c.sampling_marked %}<span class="badge info">sampling</span>{% endif %}</td>
+</tr>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Public Records Office{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">Public Records Office <span class="muted">· prototype · synthetic data only</span></a>
+  <nav>
+    {% if user %}
+      <span class="who">{{ user.display_name }} · {{ user.role_label }}</span>
+      {% if user.role != 'staff' %}<a href="/dashboard">Dashboard</a>{% endif %}
+      {% if user.role in ('staff', 'records_officer') %}<a href="/submit">Enter request</a>{% endif %}
+      <form method="post" action="/logout" class="inline"><button class="link">Sign out</button></form>
+    {% else %}
+      <a href="/submit">Submit a request</a><a href="/login">Staff sign in</a>
+    {% endif %}
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="foot">Prototype for CEN 4010. All data is synthetic. AI output is a candidate suggestion; people make every routing, legal and release decision.</footer>
+</body>
+</html>

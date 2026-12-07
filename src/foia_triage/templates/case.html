@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}{{ case.request_id }}{% endblock %}
+{% block content %}
+{% set role = user.role %}
+<p><a href="/dashboard">← Dashboard</a></p>
+<h1><span class="mono">{{ case.request_id }}</span>
+  <span class="badge s-{{ case.status|replace(' ','-')|lower }}">{{ case.status }}</span>
+  {% if case.attention == 'attention' %}<span class="badge warn">attention</span>{% elif case.attention == 'overdue' %}<span class="badge bad">overdue</span>{% endif %}
+  {% if case.sampling_marked %}<span class="badge info">sampling</span>{% endif %}
+</h1>
+<p class="muted">Received {{ case.received_at }} via {{ case.channel|replace('_',' ') }} · open {{ '%.0f'|format(case.elapsed_hours) }} hours
+  {% if case.requester and (case.requester.name or case.requester.email) %}· Requester: {{ case.requester.name or '—' }} {{ case.requester.email or '' }}{% endif %}</p>
+{% if error %}<div class="alert err" role="alert">{{ error }}</div>{% endif %}
+
+<section class="card">
+  <h2>Request</h2>
+  <p class="reqtext">{{ highlight(case.request_text, case.suggestion.flags if (case.suggestion and role != 'liaison') else []) }}</p>
+  {% if case.suggestion and case.suggestion.flags and role != 'liaison' %}
+    <p class="legend">Highlighted by the AI assistant as possible exempt-content language:
+      {% for f in case.suggestion.flags %}<mark class="cat-{{ f.category }}">{{ f.category_name }}</mark> {% endfor %}</p>
+  {% endif %}
+</section>
+
+{% if role != 'liaison' %}
+<section class="card ai">
+  <h2>AI assistant: candidate suggestion <span class="badge">not a decision</span></h2>
+  {% if not case.suggestion %}
+    {% if case.status in (st.PENDING,) %}<p class="muted">Waiting for the AI assistant…</p>
+    {% else %}<p><strong>No AI suggestion is available</strong> (the assistant was unavailable or its reply was rejected). Triage this request manually.</p>{% endif %}
+  {% else %}
+    <h3>Likely department(s)</h3>
+    {% if case.suggestion.confident %}
+      <ul>{% for d in case.suggestion.departments %}
+        <li><strong>{{ d.name }}</strong> <span class="badge">{{ d.confidence_band }} confidence</span> because the request says “{{ d.phrase }}”</li>{% endfor %}</ul>
+    {% else %}<p><strong>No confident suggestion.</strong> Please choose the department(s) yourself.</p>{% endif %}
+    <h3>Possible exempt-content language</h3>
+    {% if case.suggestion.flags %}
+      <ul>{% for f in case.suggestion.flags %}
+        <li><mark class="cat-{{ f.category }}">{{ f.category_name }}</mark> “{{ f.text_span }}”: {{ f.reason }}</li>{% endfor %}</ul>
+    {% else %}<p class="muted">None flagged. The AI can miss things; read the request yourself.</p>{% endif %}
+    <details><summary>Traceability details</summary>
+      <p class="mono small">model {{ case.suggestion.model_id }} · {{ case.suggestion.prompt_version }} · {{ case.suggestion.department_catalog_version }} · {{ case.suggestion.category_catalog_version }} · suggestion #{{ case.suggestion.suggestion_id }}</p></details>
+  {% endif %}
+</section>
+{% endif %}
+
+{# ---------- officer: routing decision ---------- #}
+{% if role == 'records_officer' and case.status in (st.SUGGESTION, st.MANUAL) %}
+<section class="card act">
+  <h2>Your routing decision</h2>
+  <form method="post" action="/cases/{{ case.request_id }}/decision" class="form">
+    <fieldset><legend>Department(s) to route to</legend>
+      {% for d in departments %}
+        <label class="check"><input type="checkbox" name="departments" value="{{ d.id }}"
+          {% if case.status == st.SUGGESTION and case.suggestion and case.suggestion.confident and d.id in case.suggestion.departments|map(attribute='department_id') %}checked{% endif %}>
+          {{ d.name }}</label>{% endfor %}
+    </fieldset>
+    <fieldset><legend>Exemption-risk flags you confirm (these send the request to legal counsel before release)</legend>
+      {% for c in categories %}
+        {% set ai = case.suggestion.flags|selectattr('category','equalto',c.id)|list if case.suggestion else [] %}
+        <label class="check"><input type="checkbox" name="flag_{{ c.id }}" {% if ai %}checked{% endif %}> {{ c.name }}
+          {% if ai %}<span class="badge">AI flagged</span>{% endif %}</label>
+        {% if ai %}<input class="reason" name="reason_{{ c.id }}" placeholder="Reason required if you uncheck “{{ c.name }}”">{% endif %}
+      {% endfor %}
+    </fieldset>
+    <div class="row">
+      {% if case.status == st.SUGGESTION and case.suggestion and case.suggestion.confident %}
+        <button class="primary" name="action" value="accepted">Accept AI suggestion as shown</button>
+        <button name="action" value="modified">Confirm my edited selection</button>
+      {% else %}
+        <button class="primary" name="action" value="rejected">Confirm my selection</button>
+      {% endif %}
+    </div>
+    <p class="muted small">Nothing is sent to a department until you confirm.</p>
+  </form>
+  <form method="post" action="/cases/{{ case.request_id }}/escalate" class="form row">
+    <input name="reason" placeholder="Too broad or unclear? Say why, then escalate to the supervisor" required>
+    <button>Escalate to supervisor</button>
+  </form>
+</section>
+{% endif %}
+
+{% if role == 'supervisor' and case.status == st.ESCALATED %}
+<section class="card act"><h2>Supervisor decision</h2>
+  <form method="post" action="/cases/{{ case.request_id }}/resolve" class="form row">
+    <input name="note" placeholder="Guidance for the records officer (e.g. narrow the scope with the requester)" required>
+    <button class="primary">Return to records officer</button></form></section>
+{% endif %}
+
+{% if role == 'liaison' and case.status == st.AWAITING and user.department_id not in done_depts %}
+<section class="card act"><h2>Return records (simulated)</h2>
+  <form method="post" action="/cases/{{ case.request_id }}/records-returned" class="form row">
+    <input name="note" placeholder="What did you provide? (no real records in this prototype)">
+    <button class="primary">Mark records returned</button></form></section>
+{% endif %}
+
+{% if role == 'records_officer' and case.status == st.RETURNED %}
+<section class="card act"><h2>Review returned records</h2>
+  <p>Read the records for exempt content. Tick any additional category you find. If any flag exists on this case, it goes to legal counsel before release.</p>
+  <form method="post" action="/cases/{{ case.request_id }}/records-review" class="form">
+    {% for c in categories %}<label class="check"><input type="checkbox" name="exempt_categories" value="{{ c.id }}"
+      {% if c.id in final_flags %}checked disabled{% endif %}> {{ c.name }}{% if c.id in final_flags %} <span class="badge">already confirmed</span>{% endif %}</label>{% endfor %}
+    <button class="primary">Finish records review</button></form></section>
+{% endif %}
+
+{% if role == 'legal_counsel' and case.status == st.LEGAL %}
+<section class="card act"><h2>Legal review</h2>
+  <form method="post" action="/cases/{{ case.request_id }}/legal-review" class="form">
+    <label>Outcome<select name="outcome">{% for o in LEGAL_OUTCOMES %}<option value="{{ o }}">{{ o|replace('_',' ') }}</option>{% endfor %}</select></label>
+    <label>Note (required)<input name="note" required></label>
+    <button class="primary">Record legal review</button></form></section>
+{% endif %}
+
+{% if role == 'records_officer' and case.status == st.READY %}
+<section class="card act"><h2>Release</h2>
+  {% if case.legal_reviews %}<p>Legal review: <strong>{{ case.legal_reviews[-1].outcome|replace('_',' ') }}</strong>: {{ case.legal_reviews[-1].note }}</p>{% else %}<p class="muted">No exemption flags, so no legal review was needed.</p>{% endif %}
+  <form method="post" action="/cases/{{ case.request_id }}/release" class="form">
+    <button class="primary">Release records (recorded under your name)</button></form></section>
+{% endif %}
+
+{% if case.audit %}
+<section class="card"><h2>History</h2>
+  <ol class="timeline">
+  {% for e in case.audit if e.event_type not in ('case_viewed','case_list_viewed') %}
+    <li><span class="mono small">{{ e.timestamp[:19] }}Z</span> <strong>{{ actor_name(e) }}</strong>: {{ describe(e) }}
+        {% if e.before_state or e.after_state %}<span class="muted small">({{ e.before_state or 'new' }} → {{ e.after_state }})</span>{% endif %}</li>
+  {% endfor %}
+  </ol></section>
+{% endif %}
+{% endblock %}

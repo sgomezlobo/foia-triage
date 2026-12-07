@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Request received{% endblock %}
+{% block content %}
+<h1>Request received</h1>
+<div class="card">
+  <p>Your request number is <strong class="mono">{{ rid }}</strong>.</p>
+  <p>It was logged at <span class="mono">{{ at }}</span> (UTC). A records officer will review it.</p>
+  <p><a href="/submit">Submit another request</a></p>
+</div>
+{% endblock %}

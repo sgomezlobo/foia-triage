@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard <span class="muted">· {{ user.role_label }}</span></h1>
+{% if user.role == 'supervisor' %}
+  <div class="card tiny">
+    Audit log integrity: {% if audit_ok %}<span class="badge ok">verified, no gaps or edits</span>{% else %}<span class="badge bad">TAMPERING DETECTED at event {{ audit_bad }}</span>{% endif %}
+    · Alerts raised so far: {{ alert_count }}
+  </div>
+{% endif %}
+{% if user.role == 'staff' %}
+  <div class="card"><p>Intake staff can enter in-person requests. <a href="/submit">Enter a request</a>.</p></div>
+{% endif %}
+{% for title, hint, cases in sections %}
+  <section class="card">
+    <h2>{{ title }} <span class="count">{{ cases|length }}</span></h2>
+    {% if hint %}<p class="muted">{{ hint }}</p>{% endif %}
+    {% if cases %}
+      <table>
+        <thead><tr><th>Request</th><th>Status</th><th>Request text</th><th>Open for</th></tr></thead>
+        <tbody>{% for c in cases %}{% include "_case_row.html" %}{% endfor %}</tbody>
+      </table>
+    {% else %}<p class="muted">Nothing here.</p>{% endif %}
+  </section>
+{% endfor %}
+{% endblock %}

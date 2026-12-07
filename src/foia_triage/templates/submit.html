@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Submit a public records request{% endblock %}
+{% block content %}
+<h1>{% if user %}Enter a request{% else %}Submit a public records request{% endif %}</h1>
+<p class="lead">Describe the records you want as specifically as you can. Name, email and the request text are stored separately; only the request text is ever shown to the AI assistant.</p>
+{% if error %}<div class="alert err" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/submit" class="card form">
+  {% if user and user.role in ('staff', 'records_officer') %}
+    <input type="hidden" name="channel" value="in_person">
+    <p class="muted">Entering on behalf of a requester who came in person.</p>
+  {% endif %}
+  <label>Your name (optional)<input name="name" value="{{ form.get('name','') }}" autocomplete="name"></label>
+  <label>Your email (optional)<input name="email" type="email" value="{{ form.get('email','') }}" autocomplete="email"></label>
+  <label>What records are you requesting?
+    <textarea name="text" rows="7" maxlength="{{ max_chars }}" required>{{ form.get('text','') }}</textarea>
+  </label>
+  <button class="primary">Submit request</button>
+</form>
+{% endblock %}

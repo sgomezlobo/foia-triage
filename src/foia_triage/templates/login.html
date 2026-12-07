@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Staff sign in{% endblock %}
+{% block content %}
+<h1>Staff sign in</h1>
+{% if error %}<div class="alert err" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="/login" class="card form narrow">
+  <label>Username<input name="username" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="primary">Sign in</button>
+  <p class="muted">Demo accounts are created by <code>python -m foia_triage.seed</code>.</p>
+</form>
+{% endblock %}
