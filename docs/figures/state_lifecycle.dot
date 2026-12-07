@@ -1,0 +1,29 @@
+digraph S {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.35, ranksep=0.55, pad=0.2, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.14,0.08", penwidth=1.6, fillcolor="#dde8f8", color="#1f4e8c"];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#444444", penwidth=1.4, arrowsize=0.8];
+
+  pend [label="Pending\ntriage"];
+  sugg [label="AI suggestion\nready", fillcolor="#d5ece3", color="#0e6b4f"];
+  man  [label="Manual\ntriage", fillcolor="#fde7c8", color="#9a6b00"];
+  esc  [label="Escalated", fillcolor="#fde7c8", color="#9a6b00", style="rounded,filled,dashed"];
+  wait [label="Awaiting department\nresponse", fillcolor="#e4dff5", color="#4b3a9e"];
+  ret  [label="Records\nreturned"];
+  leg  [label="Pending\nlegal review", fillcolor="#f6d8d1", color="#9a3b27"];
+  rdy  [label="Ready for\nrelease"];
+  rel  [label="Released", fillcolor="#cfe9d2", color="#2a7d35"];
+
+  pend -> sugg [label="AI ok,\nconfident"];
+  pend -> man  [label="AI failed or\nlow confidence\n(R6, R7)"];
+  sugg -> wait [label="G3 officer\nconfirms", color="#c0392b", fontcolor="#c0392b"];
+  man  -> wait [label="G3 officer\nchooses", color="#c0392b", fontcolor="#c0392b"];
+  sugg -> esc  [style=dashed, color="#9a6b00"];
+  man  -> esc  [style=dashed, color="#9a6b00", label="officer"];
+  esc  -> man  [style=dashed, color="#9a6b00", label="supervisor\nreturns"];
+  wait -> ret  [label="every routed dept\nreturned records"];
+  ret  -> rdy  [label="no flags"];
+  ret  -> leg  [label="G4 officer-confirmed\nflag", color="#c0392b", fontcolor="#c0392b"];
+  leg  -> rdy  [label="G4 counsel\nrecords review", color="#c0392b", fontcolor="#c0392b"];
+  rdy  -> rel  [label="G5 officer\nreleases", color="#c0392b", fontcolor="#c0392b"];
+  {rank=same; sugg; man}
+}

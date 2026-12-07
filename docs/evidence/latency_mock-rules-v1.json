@@ -1,0 +1,12 @@
+{
+  "n": 60,
+  "provider": "mock-rules-v1",
+  "run_at_utc": "2026-12-07 02:46:15Z",
+  "median_ms": 3.1,
+  "p95_ms": 6.1,
+  "max_ms": 23.1,
+  "min_ms": 2.5,
+  "target_ms": 60000,
+  "target_met": true,
+  "note": "Mock provider: measures prototype overhead only, not hosted-model latency."
+}

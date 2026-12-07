@@ -1,0 +1,39 @@
+digraph G {
+  graph [rankdir=TB, fontname="DejaVu Sans", nodesep=0.5, ranksep=0.75, pad=0.25, splines=true, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10", penwidth=1.6];
+  edge  [fontname="DejaVu Sans", fontsize=9.5, color="#444444", penwidth=1.4, arrowsize=0.8];
+
+  req  [label=<<b>Requester</b><br/><font point-size="9">portal · email · in person</font>>, shape=box, style="rounded,dashed,filled", fillcolor="#eef0f4", color="#555555"];
+  ai   [label=<<b>AI provider</b><br/><font point-size="9">mock (offline) or Anthropic API<br/>behind one adapter</font>>, style="rounded,dashed,filled", fillcolor="#eef0f4", color="#555555"];
+  ppl  [label=<<b>People</b><br/><font point-size="9">officer · counsel · supervisor · liaison</font>>, fillcolor="white", color="#9a3b27"];
+
+
+    c8 [label=<<b>C8 Audit record</b>  <font point-size="9">audit.py</font><br/><font point-size="9">append-only · SQL triggers · hash chain</font>>, fillcolor="#dde8f8", color="#1f4e8c"];
+    c1 [label=<<b>C1 Intake</b><br/><font point-size="9">intake.py</font><br/><font point-size="9" color="#c0392b">G1 server time + ID</font>>, fillcolor="#dde8f8", color="#1f4e8c"];
+    c2 [label=<<b>C2 Case store</b><br/><font point-size="9">store.py · db.py (SQLite)</font><br/><font point-size="9">candidates kept apart from decisions</font>>, fillcolor="#dde8f8", color="#1f4e8c"];
+    c4 [label=<<b>C4 Orchestrator</b>  <font point-size="9">orchestrator.py</font><br/><font point-size="9">no AI · only code that changes status</font><br/><font point-size="9" color="#c0392b">G3 route · G4 legal · G5 release</font>>, fillcolor="#fde7c8", color="#9a6b00"];
+    c3 [label=<<b>C3 Triage service</b>  <font point-size="9">triage/</font><br/><font point-size="9">prompt · timeout · retry</font><br/><font point-size="9" color="#c0392b">G2 schema + catalog + quote check</font>>, fillcolor="#d5ece3", color="#0e6b4f"];
+    c5 [label=<<b>C5 Queues</b><br/><font point-size="9">queues.py</font><br/><font point-size="9">triage · legal · supervisor · liaison</font>>, fillcolor="#dde8f8", color="#1f4e8c"];
+    c7 [label=<<b>C7 Clock monitor</b><br/><font point-size="9">monitor.py</font><br/><font point-size="9">alerts only, never status</font>>, fillcolor="#dde8f8", color="#1f4e8c"];
+    c6 [label=<<b>C6 Workbench + JSON API</b><br/><font point-size="9">app.py · templates/</font><br/><font point-size="9" color="#c0392b">G6 login + role check</font>>, fillcolor="#f6d8d1", color="#9a3b27"];
+
+  req -> c1 [color="#c0392b"];
+  c1 -> c2 [label="new case"];
+  c4 -> c2 [dir=both, label="state"];
+  c4 -> c3 [label="request text only", color="#c0392b"];
+  c3 -> c4 [label="candidate", color="#0e6b4f"];
+  c3 -> ai [dir=both, style=dashed, label="prompt / JSON"];
+  c4 -> c5 [label="enqueue"];
+  c7 -> c5 [style=dashed, label="alerts"];
+  c6 -> c4 [label="human actions", color="#c0392b"];
+  c6 -> c5 [dir=back, label="work lists"];
+  c6 -> ppl [dir=both];
+  c6 -> c8 [style=dotted, label="every component\nwrites events", constraint=false];
+
+  {rank=same; req; c1; c2}
+  {rank=same; c4; c3; ai}
+  {rank=same; c5; c6; c7}
+  {rank=same; c8; ppl}
+  c1 -> c4 [style=invis]; c2 -> c3 [style=invis]; c4 -> c5 [style=invis];
+  c5 -> c8 [style=invis]; c6 -> ppl [style=invis];
+}

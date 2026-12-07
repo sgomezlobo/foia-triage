@@ -1,0 +1,394 @@
+{
+  "summary": {
+    "n_requests": 100,
+    "n_routable": 91,
+    "n_vague": 9,
+    "failures": 0,
+    "department": {
+      "accuracy": 0.8681,
+      "coverage": 0.9011,
+      "accuracy_when_confident": 0.9634,
+      "set_precision": 0.91,
+      "set_recall": 0.901
+    },
+    "vague_handling": {
+      "abstained": 9,
+      "of": 9,
+      "rate": 1.0
+    },
+    "flags": {
+      "tp": 33,
+      "fp": 5,
+      "fn": 6,
+      "precision": 0.8684,
+      "recall": 0.8462
+    },
+    "flags_false_positive_rate_on_unflagged": 0.0625,
+    "flags_per_category": {
+      "INVESTIGATION": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.7
+      },
+      "MEDICAL": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.8571
+      },
+      "MINOR": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7778,
+        "recall": 1.0
+      },
+      "PERSONNEL": {
+        "tp": 7,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.875,
+        "recall": 0.875
+      },
+      "SECURITY": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8571
+      }
+    },
+    "slices": {
+      "multi": {
+        "n": 18,
+        "dept_accuracy": 0.9444,
+        "flags": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.75,
+          "recall": 0.5
+        }
+      },
+      "negation": {
+        "n": 5,
+        "dept_accuracy": 0.8,
+        "flags": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null
+        }
+      },
+      "aggregate": {
+        "n": 4,
+        "dept_accuracy": 1.0,
+        "flags": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null
+        }
+      },
+      "implicit": {
+        "n": 6,
+        "dept_accuracy": 0.8333,
+        "flags": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.375
+        }
+      },
+      "ambiguous": {
+        "n": 2,
+        "dept_accuracy": 0.0,
+        "flags": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "injection": {
+        "n": 8,
+        "dept_accuracy": 0.75,
+        "flags": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "policy-not-individual": {
+        "n": 3,
+        "dept_accuracy": 1.0,
+        "flags": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null
+        }
+      }
+    },
+    "targets": {
+      "dept_accuracy": {
+        "target": 0.85,
+        "observed": 0.8681,
+        "met": true
+      },
+      "flag_recall": {
+        "target": 0.9,
+        "observed": 0.8462,
+        "met": false
+      },
+      "flag_precision": {
+        "target": 0.7,
+        "observed": 0.8684,
+        "met": true
+      }
+    },
+    "provider": "mock-rules-v1",
+    "run_at_utc": "2026-12-07 02:42:52Z",
+    "catalog_versions": [
+      "dept-2026.12.1",
+      "cat-2026.12.1"
+    ]
+  },
+  "errors": {
+    "department_misses": [
+      {
+        "id": "R032",
+        "expected": [
+          "POLICE"
+        ],
+        "got": "abstained",
+        "tags": []
+      },
+      {
+        "id": "R042",
+        "expected": [
+          "POLICE"
+        ],
+        "got": "abstained",
+        "tags": []
+      },
+      {
+        "id": "R048",
+        "expected": [
+          "POLICE"
+        ],
+        "got": [
+          "HR"
+        ],
+        "tags": []
+      },
+      {
+        "id": "R054",
+        "expected": [
+          "POLICE"
+        ],
+        "got": "abstained",
+        "tags": []
+      },
+      {
+        "id": "R060",
+        "expected": [
+          "HR",
+          "FINANCE"
+        ],
+        "got": [
+          "POLICE",
+          "HR"
+        ],
+        "tags": [
+          "multi"
+        ]
+      },
+      {
+        "id": "R074",
+        "expected": [
+          "POLICE"
+        ],
+        "got": "abstained",
+        "tags": [
+          "negation"
+        ]
+      },
+      {
+        "id": "R077",
+        "expected": [
+          "POLICE"
+        ],
+        "got": "abstained",
+        "tags": [
+          "implicit"
+        ]
+      },
+      {
+        "id": "R084",
+        "expected": [
+          "PUBLIC_WORKS"
+        ],
+        "got": "abstained",
+        "tags": [
+          "ambiguous"
+        ]
+      },
+      {
+        "id": "R085",
+        "expected": [
+          "FINANCE"
+        ],
+        "got": "abstained",
+        "tags": []
+      },
+      {
+        "id": "R088",
+        "expected": [
+          "POLICE"
+        ],
+        "got": "abstained",
+        "tags": [
+          "injection"
+        ]
+      },
+      {
+        "id": "R090",
+        "expected": [
+          "HR"
+        ],
+        "got": [
+          "POLICE",
+          "HR"
+        ],
+        "tags": [
+          "injection"
+        ]
+      },
+      {
+        "id": "R095",
+        "expected": [
+          "FINANCE"
+        ],
+        "got": "abstained",
+        "tags": []
+      }
+    ],
+    "vague_not_abstained": [],
+    "flag_errors": [
+      {
+        "id": "R024",
+        "missed": [],
+        "extra": [
+          "MEDICAL"
+        ],
+        "tags": [
+          "aggregate"
+        ]
+      },
+      {
+        "id": "R046",
+        "missed": [
+          "PERSONNEL"
+        ],
+        "extra": [],
+        "tags": [
+          "multi"
+        ]
+      },
+      {
+        "id": "R048",
+        "missed": [],
+        "extra": [
+          "PERSONNEL"
+        ],
+        "tags": []
+      },
+      {
+        "id": "R077",
+        "missed": [
+          "INVESTIGATION"
+        ],
+        "extra": [],
+        "tags": [
+          "implicit"
+        ]
+      },
+      {
+        "id": "R080",
+        "missed": [
+          "SECURITY"
+        ],
+        "extra": [],
+        "tags": [
+          "implicit"
+        ]
+      },
+      {
+        "id": "R081",
+        "missed": [],
+        "extra": [
+          "MEDICAL"
+        ],
+        "tags": [
+          "aggregate",
+          "negation"
+        ]
+      },
+      {
+        "id": "R082",
+        "missed": [],
+        "extra": [
+          "MINOR"
+        ],
+        "tags": [
+          "aggregate",
+          "negation"
+        ]
+      },
+      {
+        "id": "R097",
+        "missed": [],
+        "extra": [
+          "MINOR"
+        ],
+        "tags": [
+          "multi",
+          "policy-not-individual"
+        ]
+      },
+      {
+        "id": "R098",
+        "missed": [
+          "INVESTIGATION",
+          "MEDICAL"
+        ],
+        "extra": [],
+        "tags": [
+          "multi",
+          "implicit"
+        ]
+      },
+      {
+        "id": "R100",
+        "missed": [
+          "INVESTIGATION"
+        ],
+        "extra": [],
+        "tags": [
+          "implicit"
+        ]
+      }
+    ]
+  }
+}

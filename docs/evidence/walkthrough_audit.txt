@@ -1,0 +1,14 @@
+ id  actor                        event                      before -> after
+  2  system                       request_received           - -> Pending triage
+  3  ai                           ai_suggestion_created      - -> -
+  4  system                       suggestion_ready           Pending triage -> AI suggestion ready
+ 10  officer1                     officer_decision           AI suggestion ready -> Awaiting department response
+ 11  system                       liaison_notified           - -> -
+ 12  system                       liaison_notified           - -> -
+ 16  liaison_police               records_returned           - -> -
+ 20  liaison_hr                   records_returned           - -> -
+ 21  system                       all_records_returned       Awaiting department response -> Records returned
+ 24  officer1                     sent_to_legal_review       Records returned -> Pending legal review
+ 28  counsel1                     legal_review_recorded      Pending legal review -> Ready for release
+ 31  officer1                     released                   Ready for release -> Released
+hash chain verified: True
