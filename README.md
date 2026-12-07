@@ -2,7 +2,7 @@
 
 AI-assisted intake and review support for a public records office. A prototype for **CEN 4010, Principles of Software Engineering** (Florida Atlantic University).
 
-**Repository:** `<ADD YOUR GITHUB URL HERE>`  ·  **Author:** Santiago Gomez Lobo Cesar
+**Repository:** `https://github.com/sgomezlobo/foia-triage`  ·  **Author:** Santiago Gomez Lobo Cesar
 
 ## The problem
 Records offices receive more requests than they can read. An officer must read each one by hand to decide which department holds the records and whether it touches exempt material (open investigations, personnel files, minors, medical information, security systems). Under Florida's Public Records Act (Chapter 119, F.S.) an unreasonable delay can be treated as a denial. Evidence: a GAO report on FOIA backlogs and reporting on a 1,570-request backlog at FDLE (see the PDF report).
